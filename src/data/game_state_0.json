@@ -1,0 +1,10 @@
+{
+    "nations": {
+        "nation_1": {
+            "name": "String",
+            "capitol": 200,
+            "oil": 20,
+            "data_index": 0
+        }
+    }
+}

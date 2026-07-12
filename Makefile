@@ -8,7 +8,9 @@ TARGET   := phaseline-zero
 INCLUDE  := -Iinclude/
 SRC      :=                      \
    $(wildcard src/systems/*.cpp) \
-   $(wildcard src/systems/*.cpp) \
+   $(wildcard src/systems/entities/*.cpp) \
+   $(wildcard src/systems/battle_sys/*.cpp) \
+   $(wildcard src/systems/game_state_sys/*.cpp) \
    $(wildcard src/*.cpp)         \
 
 OBJECTS  := $(SRC:%.cpp=$(OBJ_DIR)/%.o)
@@ -19,13 +21,11 @@ all: build $(APP_DIR)/$(TARGET)
 
 $(OBJ_DIR)/%.o: %.cpp
 	@mkdir -p $(@D)
-	$(CXX) $(CXXFLAGS) $(INCLUDE) -c $< -MMD -o $@
+	$(CXX) -c $< -MMD -o $@
 
 $(APP_DIR)/$(TARGET): $(OBJECTS)
 	@mkdir -p $(@D)
-	$(CXX) $(CXXFLAGS) -o $(APP_DIR)/$(TARGET) $^ $(LDFLAGS)
-
--include $(DEPENDENCIES)
+	$(CXX) -o $(APP_DIR)/$(TARGET) $^ $(LDFLAGS)
 
 .PHONY: all build clean debug release info
 

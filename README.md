@@ -14,9 +14,11 @@ Requirements/Goals:
             - Each terrritory will have different resources
 - Battle actions
     - Units
-        - Army | Ground units
-        - Navy | Navy Units
-        - Air Force | Air Force units
+        - Single (Not constrained by tile type)
+            -Later:   
+                - Army | Ground units
+                - Navy | Navy Units
+                - Air Force | Air Force units
 
 - Start of the game 
     - Need some inputs | generator to  create the initial game state
@@ -35,7 +37,6 @@ Structure:
         └── economy_sys
 
 
-
 Makefile Commands
 
 The following commands can be used with this Makefile:
@@ -48,3 +49,11 @@ The following commands can be used with this Makefile:
     make debug
     make info
 
+
+
+
+Pick up on: 
+    - Fixing the inlcude paths
+    - Make sure that the member function are returning, what they need to return
+    - Re-add the treat warnings as errors flags in build
+    - Figure how the include -I works in the makefile.
